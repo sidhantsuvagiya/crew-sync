@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-// import useLogin from "../hooks/useLogin";
+import SocialAuth from "./SocialAuth";
 
 function LoginForm() {
-  // const login = useLogin();
-
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -22,7 +21,6 @@ function LoginForm() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // login.mutate(form);
   }
 
   return (
@@ -54,15 +52,11 @@ function LoginForm() {
               onChange={handleChange}
             />
           </div>
-
-          {/* {login.error && (
-            <p className="text-sm text-red-500">{login.error.message}</p>
-          )} */}
-
           <Button type="submit" className="w-full">
             Sign In
           </Button>
         </form>
+        <SocialAuth />
       </CardContent>
     </Card>
   );

@@ -1,7 +1,9 @@
-import LoginForm from "@/features/auth/components/LoginForm";
 import Link from "next/link";
 
-function LoginPage() {
+import routes from "@/lib/routes";
+import LoginForm from "@/features/auth/components/LoginForm";
+
+function SignInPage() {
   return (
     <div className="min-h-screen w-full flex justify-center items-center">
       <div className="flex flex-col justify-center items-center w-full lg:w-1/2 px-6">
@@ -14,7 +16,7 @@ function LoginPage() {
           <p className="text-center text-sm mt-4 text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link
-              href="/signup"
+              href={routes.signup}
               className="text-primary font-semibold hover:underline"
             >
               Create one
@@ -26,4 +28,4 @@ function LoginPage() {
   );
 }
 
-export default LoginPage;
+export default SignInPage;
